@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#121212">
+  <meta name="description" content="Choppie: offline-first study app for Kenyan 8-4-4 high school students.">
+  <title>Choppie | SMART • STUDY • SUCCEED</title>
+  <link rel="icon" type="image/png" href="./icon.png">
+  <link rel="apple-touch-icon" href="./icon.png">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="stylesheet" href="./style.css">
+  <script>
+    // Apply the saved theme before first paint to avoid a flash.
+    try {
+      var t = localStorage.getItem('choppie-theme');
+      // The opening screen shows once per visit, not on every account switch.
+      if (sessionStorage.getItem('choppie-opened')) document.documentElement.dataset.opened = '';
+      sessionStorage.setItem('choppie-opened', '1');
+      if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <div class="splash" aria-hidden="true"><img src="./logo.png" alt=""></div>
+  <svg xmlns="http://www.w3.org/2000/svg" hidden>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></symbol>
+    <symbol id="i-mode" viewBox="0 0 24 24"><path d="M12 3a4 4 0 100 8 4 4 0 000-8zM4 21v-1a6 6 0 016-6h4a6 6 0 016 6v1"/></symbol>
+    <symbol id="i-quiz" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M3 6l1 1 2-2M3 12l1 1 2-2M3 18l1 1 2-2"/></symbol>
+    <symbol id="i-ai" viewBox="0 0 24 24"><path d="M4 4h16v12H9l-5 4zM8 10h.01M12 10h.01M16 10h.01"/></symbol>
+    <symbol id="i-progress" viewBox="0 0 24 24"><path d="M4 20V11M10 20V4M16 20v-7M22 20H2"/></symbol>
+    <symbol id="i-explore" viewBox="0 0 24 24"><path d="M12 3a9 9 0 100 18 9 9 0 000-18zM16 8l-2 6-6 2 2-6z"/></symbol>
+  </svg>
+
+  <header class="app-header">
+    <div class="brand">
+      <img class="brand-icon" src="./icon.png" alt="" width="32" height="32">
+      <span class="brand-name">Choppie</span>
+    </div>
+    <button type="button" id="menu-button" class="icon-button" aria-label="Open menu" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </header>
+
+  <nav class="app-nav" aria-label="Main">
+    <div class="sidebar-logo">
+      <img src="./icon.png" alt="" width="44" height="44">
+      <p><strong>Choppie</strong><span>Smart, study, succeed</span></p>
+    </div>
+    <ul class="nav-list">
+      <li><a class="nav-link active" href="#home" data-view="home" aria-current="page"><svg aria-hidden="true"><use href="#i-home"/></svg><span>Home</span></a></li>
+      <li><a class="nav-link" href="#mode" data-view="mode"><svg aria-hidden="true"><use href="#i-mode"/></svg><span>Teacher</span></a></li>
+      <li><a class="nav-link" href="#quiz" data-view="quiz"><svg aria-hidden="true"><use href="#i-quiz"/></svg><span>Quiz</span></a></li>
+      <li><a class="nav-link" href="#ai" data-view="ai"><svg aria-hidden="true"><use href="#i-ai"/></svg><span>Choppie AI</span></a></li>
+      <li><a class="nav-link" href="#progress" data-view="progress"><svg aria-hidden="true"><use href="#i-progress"/></svg><span>Progress</span></a></li>
+      <li><a class="nav-link" href="#explore" data-view="explore"><svg aria-hidden="true"><use href="#i-explore"/></svg><span>Study</span></a></li>
+    </ul>
+  </nav>
+
+  <dialog id="menu" aria-labelledby="menu-title">
+    <div class="menu-head">
+      <button type="button" id="menu-back" class="btn-compact" hidden>Back</button>
+      <h2 id="menu-title">Menu</h2>
+      <button type="button" id="menu-close" class="btn-compact">Close</button>
+    </div>
+    <div id="menu-body"></div>
+  </dialog>
+
+  <div id="login" class="login" hidden>
+    <div class="login-card">
+      <img src="./icon.png" alt="" width="64" height="64">
+      <div id="login-body"></div>
+    </div>
+  </div>
+
+  <main class="app-main" id="app-main">
+    <noscript><p>Choppie needs JavaScript to run.</p></noscript>
+
+    <!-- 1. Home -->
+    <section class="view active" id="view-home" aria-labelledby="home-title">
+      <div class="welcome-card">
+        <h1 id="home-title">Karibu Choppie</h1>
+        <p>Ask a question, or pick a subject to study. Everything works offline.</p>
+        <p class="countdown-line"><a href="#explore" id="home-countdown"></a></p>
+        <form id="home-ask" class="ask-bar">
+          <label for="home-input" class="sr-only">Ask a question</label>
+          <input type="text" id="home-input" placeholder="What is osmosis?" autocomplete="off" maxlength="500">
+          <button type="submit">Ask</button>
+        </form>
+      </div>
+      <div class="search">
+        <label for="search-input">Search topics and notes</label>
+        <input type="search" id="search-input" placeholder="Try “photosynthesis”" autocomplete="off" maxlength="80">
+        <p class="muted" id="search-status" role="status"></p>
+        <ul class="topic-list" id="search-results"></ul>
+      </div>
+      <h2>Curriculum</h2>
+      <div class="chip-row" id="curriculum-picker"></div>
+      <h2>Form</h2>
+      <div class="chip-row" id="form-picker"></div>
+      <h2>Subjects</h2>
+      <div class="subject-grid" id="subject-grid"></div>
+      <h2 id="topic-heading" hidden>Topics</h2>
+      <ul class="topic-list" id="topic-list"></ul>
+    </section>
+
+    <!-- 2. Lesson & Teacher (listen-only: no inputs here) -->
+    <section class="view" id="view-mode" aria-labelledby="mode-title" hidden>
+      <h1 id="mode-title">Lesson and Teacher</h1>
+      <p class="muted" id="mode-empty">Choose a topic on Home to start.</p>
+      <div id="lesson-content" hidden>
+        <div id="lesson-extras" class="lesson-extras"></div>
+        <div class="segmented tabs" role="tablist" aria-label="Lesson view">
+          <button type="button" role="tab" id="tab-notes" aria-controls="panel-notes" aria-selected="true">Full Notes</button>
+          <button type="button" role="tab" id="tab-mode" aria-controls="panel-mode" aria-selected="false">Teacher</button>
+        </div>
+        <div id="panel-notes" class="notes" role="tabpanel" aria-labelledby="tab-notes">
+          <div class="reader-bar">
+            <button type="button" id="notes-listen" class="btn-primary">Listen to notes</button>
+            <button type="button" id="notes-stop" class="btn-compact" hidden>Stop</button>
+            <div class="segmented" aria-label="Notes reading speed">
+              <button type="button" data-speed="0.8" aria-pressed="false">0.8x</button>
+              <button type="button" data-speed="1.0" aria-pressed="true">1.0x</button>
+              <button type="button" data-speed="1.2" aria-pressed="false">1.2x</button>
+            </div>
+            <p class="muted" id="notes-status" role="status"></p>
+          </div>
+          <article id="notes-body"></article>
+        </div>
+        <div id="panel-mode" role="tabpanel" aria-labelledby="tab-mode" hidden>
+          <div class="segmented" aria-label="Summary language">
+            <button type="button" data-lang="en" aria-pressed="true">English</button>
+            <button type="button" data-lang="sheng" aria-pressed="false">Sheng</button>
+          </div>
+          <div class="player">
+            <button type="button" id="tts-listen" class="btn-primary">Listen to Teacher</button>
+            <div class="equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="player-controls">
+              <button type="button" id="tts-play" class="btn-compact">Play</button>
+              <button type="button" id="tts-pause" class="btn-compact">Pause</button>
+              <button type="button" id="tts-stop" class="btn-compact">Stop</button>
+            </div>
+            <div class="segmented" aria-label="Speed">
+              <button type="button" data-speed="0.8" aria-pressed="false">0.8x</button>
+              <button type="button" data-speed="1.0" aria-pressed="true">1.0x</button>
+              <button type="button" data-speed="1.2" aria-pressed="false">1.2x</button>
+            </div>
+          </div>
+          <div id="summary-text" class="summary-text"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Quiz -->
+    <section class="view" id="view-quiz" aria-labelledby="quiz-title" hidden>
+      <h1 id="quiz-title">Quiz</h1>
+      <p class="muted" id="quiz-empty">Choose a topic on Home to take its quiz.</p>
+      <div id="quiz-container"></div>
+    </section>
+
+    <!-- 4. Choppie AI -->
+    <section class="view" id="view-ai" aria-labelledby="ai-title" hidden>
+      <h1 id="ai-title">Choppie AI</h1>
+      <p class="muted">Choppie AI reads your question, finds the matching notes and builds an answer from them. It works offline.</p>
+      <div class="chip-row" id="ai-suggestions"></div>
+      <div id="ai-responses" aria-live="polite"></div>
+      <form id="ai-form" class="ai-form">
+        <label for="ai-input" class="sr-only">Ask Choppie AI</label>
+        <input type="text" id="ai-input" placeholder="Ask, compare or summarise" autocomplete="off" maxlength="500">
+        <button type="submit" id="ai-send" class="btn-primary">Ask</button>
+      </form>
+    </section>
+
+    <!-- 5. Progress -->
+    <section class="view" id="view-progress" aria-labelledby="progress-title" hidden>
+      <h1 id="progress-title">Progress</h1>
+      <dl class="stats">
+        <div class="stat"><dt>Topics completed</dt><dd id="stat-completed">0</dd></div>
+        <div class="stat"><dt>Average score</dt><dd id="stat-average">-</dd></div>
+        <div class="stat"><dt>Daily streak</dt><dd id="stat-streak">0</dd></div>
+        <div class="stat"><dt>Strongest subject</dt><dd id="stat-strongest">-</dd></div>
+        <div class="stat"><dt>Weakest subject</dt><dd id="stat-weakest">-</dd></div>
+        <div class="stat"><dt>Last studied</dt><dd id="stat-last">-</dd></div>
+      </dl>
+      <h2 id="subject-progress-title" hidden>Average by subject</h2>
+      <ul class="bars" id="subject-progress"></ul>
+      <div id="calendar"></div>
+    </section>
+
+    <!-- 6. Study tools -->
+    <section class="view" id="view-explore" aria-labelledby="explore-title" hidden>
+      <h1 id="explore-title">Study tools</h1>
+      <div class="chip-row" id="tool-tabs"></div>
+      <div id="tool-body"></div>
+      <h2>More</h2>
+      <div class="segmented">
+        <button type="button" disabled>Past Papers <span class="badge">Coming Soon</span></button>
+        <button type="button" disabled>Upload <span class="badge">Coming Soon</span></button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

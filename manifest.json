@@ -1,0 +1,26 @@
+{
+  "name": "Choppie: Smart, Study, Succeed",
+  "short_name": "Choppie",
+  "description": "Offline-first study app for Kenyan 8-4-4 high school students.",
+  "id": "./",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#121212",
+  "theme_color": "#800020",
+  "lang": "en-KE",
+  "icons": [
+    {
+      "src": "./icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
